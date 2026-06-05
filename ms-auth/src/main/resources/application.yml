@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8085}
+
+spring:
+  application:
+    name: ms-auth
+
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:db_auth}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQLUSER:root}
+    password: ${MYSQLPASSWORD:rootpassword}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: ${REDISHOST:localhost}
+      port: ${REDISPORT:6379}
+      password: ${REDISPASSWORD:}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
+
+jwt:
+  secret: ${JWT_SECRET:ZXN0ZS1lcy11bi1zZWNyZXRvLXN1cGVyLXNlZ3Vyby15LWxhcmdvLXBhcmEtZmlybWFyLWxvcy10b2tlbnMtand0LTIwMjY=}
+  expiration:
+    access: 900000
+    refresh: 3600000
+
+auth:
+  provider: local
